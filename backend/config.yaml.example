@@ -1,0 +1,41 @@
+# =============================================================================
+# 语音助手后端配置模板
+# 使用前：复制本文件为 config.yaml，并填写下方各项 API 密钥后即可运行后端。
+# 获取方式：
+#   - 讯飞 ASR: https://console.xfyun.cn/ 开通「语音听写」→ 获取 app_id、api_key、api_secret
+#   - 讯飞 TTS: 同上应用或新应用 → 开通「语音合成」→ 获取 app_id、APIKey、APISecret（控制台显示为 api_key/api_secret）
+#   - DeepSeek: https://platform.deepseek.com/api_keys 创建 API Key
+#   - 高德 MCP: https://console.amap.com/dev/key 创建应用 → 添加 Key → 服务平台选择「Web 服务」
+# =============================================================================
+
+# 讯飞 ASR（语音听写，与 TTS 同风格：app_id + api_key + api_secret）
+xfyun_asr:
+  app_id: ""              # 讯飞开放平台应用 ID
+  api_key: ""             # 语音听写 APIKey
+  api_secret: ""          # 语音听写 APISecret
+  language: "zh_cn"       # zh_cn | en_us 等
+  domain: "iat"           # iat 日常用语 | xfime-mianqie 方言免切 等
+  accent: "mandarin"      # mandarin 普通话 等
+
+# 讯飞 TTS（在线语音合成 v2）
+xfyun_tts:
+  app_id: ""
+  api_key: ""             # 控制台 APIKey
+  api_secret: ""          # 控制台 APISecret
+  vcn: "xiaoyan"          # 发音人
+  speed: 50
+  volume: 50
+  aue: "raw"              # raw(pcm) | lame(mp3)
+  tte: "UTF8"
+
+# DeepSeek（Chat Completions）
+deepseek:
+  api_key: ""
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+  max_tokens: 2048
+  temperature: 0.3       # 意图识别建议偏小
+
+# 高德 MCP（Streamable HTTP）
+amap_mcp:
+  key: ""                 # 高德 Web 服务 Key，URL: https://mcp.amap.com/mcp?key=xxx
